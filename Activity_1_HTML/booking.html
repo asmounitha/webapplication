@@ -14,16 +14,22 @@
 
   <!-- NAVIGATION BAR (links back to index.html) -->
   <header>
-    <nav aria-label="Main navigation">
-      <a class="logo" href="index.html">IPL 2026 Tickets</a>
-      <ul>
-        <li><a href="index.html#matches">Matches</a></li>
-        <li><a href="booking.html">Book Ticket</a></li>
-        <li><a href="index.html#my-bookings">My Bookings</a></li>
-        <li><a href="index.html#guidelines">Guidelines</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav aria-label="Main navigation">
+    <a class="logo" href="index.html">IPL 2026 Tickets</a>
+
+    <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#matches">Matches</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="index.html#my-bookings">My Bookings</a></li>
+      <li><a href="index.html#guidelines">Guidelines</a></li>
+    </ul>
+  </nav>
+</header>
 
   <main>
     <section class="page-banner">

@@ -1,8 +1,9 @@
 /* =========================================================
-   Activity 7: live Booking Summary from the form selectors
+   
+   Activity 8: team filter, grid/list toggle, hamburger menu
    ========================================================= */
 
-/* ---------- Match data (keep in sync with the schedule table) ---------- */
+/* ---------- Match data (keep in sync with the match cards) ---------- */
 const matches = {
   "1": {
     teams: "Mumbai Indians vs Chennai Super Kings",
@@ -44,6 +45,7 @@ const matches = {
 
 const standNames = { general: "General", premium: "Premium", vip: "VIP" };
 const MAX_TICKETS = 6;
+const MOBILE_BREAKPOINT = 800; // must match the CSS media query
 
 /* ---------- Helpers ---------- */
 function formatINR(amount) {
@@ -90,7 +92,9 @@ function scrollToSection(id) {
   }
 }
 
-/* ---------- Select the form controls and summary fields ---------- */
+/* =========================================================
+   LIVE BOOKING SUMMARY (Activity 7)
+   ========================================================= */
 const matchSelect   = document.getElementById("match");
 const standSelect   = document.getElementById("stand");
 const quantityInput = document.getElementById("quantity");
@@ -102,29 +106,20 @@ const summaryPrice    = document.getElementById("summary-price");
 const summaryQuantity = document.getElementById("summary-quantity");
 const summaryTotal    = document.getElementById("summary-total");
 
-// The summary only exists on index.html, so check before using it
 const hasSummary = matchSelect && standSelect && quantityInput && summaryTotal;
 
-/* ---------- Live Booking Summary ---------- */
-/**
- * Reads the three form controls, calculates the total and
- * writes everything into the Booking Summary Card.
- * @param {boolean} announce - show a toast confirming the update
- */
 function updateSummary(announce) {
   if (!hasSummary) return;
 
-  const match = matches[matchSelect.value];       // undefined if nothing chosen
-  const standKey = standSelect.value;             // "", "general", "premium", "vip"
+  const match = matches[matchSelect.value];
+  const standKey = standSelect.value;
   const quantity = parseInt(quantityInput.value, 10);
   const quantityValid =
     Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_TICKETS;
 
-  // Price per ticket depends on BOTH the match and the stand
   const price = match && standKey ? match.prices[standKey] : 0;
   const total = quantityValid ? price * quantity : 0;
 
-  // Write the details into the card
   summaryMatch.textContent = match ? match.teams : "Not selected";
   summaryVenue.textContent = match ? match.when + " | " + match.venue : "-";
   summaryStand.textContent = standKey ? standNames[standKey] : "Not selected";
@@ -134,7 +129,6 @@ function updateSummary(announce) {
 
   if (!announce) return;
 
-  // Toast feedback
   if (!quantityValid) {
     showToast("Enter between 1 and " + MAX_TICKETS + " tickets.", "error");
   } else if (match && standKey) {
@@ -144,17 +138,12 @@ function updateSummary(announce) {
   }
 }
 
-/* ---------- Event listeners ---------- */
 if (hasSummary) {
-  // change: fires when a dropdown choice is made or a number is committed
   matchSelect.addEventListener("change", function () { updateSummary(true); });
   standSelect.addEventListener("change", function () { updateSummary(true); });
   quantityInput.addEventListener("change", function () { updateSummary(true); });
-
-  // input: keeps the quantity and total live while typing or using the arrows (no toast)
   quantityInput.addEventListener("input", function () { updateSummary(false); });
 
-  // Reset button: clear the summary after the form has been reset
   const bookingForm = matchSelect.closest("form");
   if (bookingForm) {
     bookingForm.addEventListener("reset", function () {
@@ -162,24 +151,25 @@ if (hasSummary) {
     });
   }
 
-  // Show the starting values when the page loads
   updateSummary(false);
 }
 
-/* ---------- Book buttons in the schedule table (Activity 5 + 7) ---------- */
-const bookButtons = document.querySelectorAll("#matches tbody a.btn-small");
+/* =========================================================
+   BOOK BUTTONS ON MATCH CARDS (Activity 5 + 7)
+   ========================================================= */
+const bookButtons = document.querySelectorAll("#matches .match-card .btn-small");
 
 bookButtons.forEach(function (button) {
   button.addEventListener("click", function (event) {
     event.preventDefault();
 
-    const row = button.closest("tr");
-    const matchNumber = row.cells[0].textContent.trim();
-    const teams = row.cells[1].textContent.trim();
+    const card = button.closest(".match-card");
+    const matchNumber = card.dataset.match;
+    const teams = card.querySelector("h3").textContent.trim();
 
     if (matchSelect) {
-      matchSelect.value = matchNumber;  // setting .value does not fire "change"...
-      updateSummary(false);             // ...so update the summary ourselves
+      matchSelect.value = matchNumber;
+      updateSummary(false);
     }
 
     scrollToSection("book-ticket");
@@ -191,7 +181,103 @@ bookButtons.forEach(function (button) {
   });
 });
 
-/* ---------- Smooth scrolling for other in-page links ---------- */
+/* =========================================================
+   TEAM FILTER + GRID/LIST TOGGLE (Activity 8)
+   ========================================================= */
+const teamFilter = document.getElementById("team-filter");
+const matchGrid  = document.getElementById("match-grid");
+const noMatches  = document.getElementById("no-matches");
+
+if (teamFilter && matchGrid) {
+  const cards = matchGrid.querySelectorAll(".match-card");
+
+  teamFilter.addEventListener("change", function () {
+    const team = teamFilter.value;
+    let visible = 0;
+
+    cards.forEach(function (card) {
+      // data-teams looks like "MI CSK", so split it into a list of codes
+      const teamsInMatch = card.dataset.teams.split(" ");
+      const show = team === "all" || teamsInMatch.includes(team);
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (noMatches) {
+      noMatches.hidden = visible !== 0;
+    }
+
+    const label = teamFilter.options[teamFilter.selectedIndex].text;
+    const word = visible === 1 ? " match" : " matches";
+
+    if (team === "all") {
+      showToast("Showing all " + visible + word, "info");
+    } else if (visible === 0) {
+      showToast("No matches found for " + label, "error");
+    } else {
+      showToast(visible + word + " for " + label, "success");
+    }
+  });
+}
+
+const gridBtn = document.getElementById("grid-view-btn");
+const listBtn = document.getElementById("list-view-btn");
+
+function setView(view) {
+  const isList = view === "list";
+
+  matchGrid.classList.toggle("list-view", isList);
+
+  listBtn.classList.toggle("active", isList);
+  gridBtn.classList.toggle("active", !isList);
+  listBtn.setAttribute("aria-pressed", String(isList));
+  gridBtn.setAttribute("aria-pressed", String(!isList));
+
+  showToast("Switched to " + (isList ? "list" : "grid") + " view", "info");
+}
+
+if (matchGrid && gridBtn && listBtn) {
+  gridBtn.addEventListener("click", function () { setView("grid"); });
+  listBtn.addEventListener("click", function () { setView("list"); });
+}
+
+/* =========================================================
+   HAMBURGER MENU (Activity 8)
+   ========================================================= */
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks   = document.getElementById("nav-links");
+
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuToggle.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+
+if (menuToggle && navLinks) {
+  // Click the hamburger: toggle the "open" class
+  menuToggle.addEventListener("click", function () {
+    setMenu(!navLinks.classList.contains("open"));
+  });
+
+  // Close the menu after choosing a link
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+
+  // Close with the Escape key
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  // Reset when the window grows back to desktop width
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > MOBILE_BREAKPOINT) setMenu(false);
+  });
+}
+
+/* =========================================================
+   SMOOTH SCROLLING FOR OTHER IN-PAGE LINKS (Activity 5)
+   ========================================================= */
 const pageLinks = document.querySelectorAll('a[href^="#"]:not(.btn-small)');
 
 pageLinks.forEach(function (link) {

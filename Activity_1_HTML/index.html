@@ -14,16 +14,22 @@
 
   <!-- NAVIGATION BAR -->
   <header>
-    <nav aria-label="Main navigation">
-      <a class="logo" href="#home">IPL 2026 Tickets</a>
-      <ul>
-        <li><a href="#matches">Matches</a></li>
-        <li><a href="booking.html">Book Ticket</a></li>
-        <li><a href="#my-bookings">My Bookings</a></li>
-        <li><a href="#guidelines">Guidelines</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav aria-label="Main navigation">
+    <a class="logo" href="#home">IPL 2026 Tickets</a>
+
+    <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#matches">Matches</a></li>
+      <li><a href="#book-ticket">Book Ticket</a></li>
+      <li><a href="#my-bookings">My Bookings</a></li>
+      <li><a href="#guidelines">Guidelines</a></li>
+    </ul>
+  </nav>
+</header>
 
   <main>
 
@@ -77,26 +83,131 @@
     </section>
 
     <!-- MATCH SCHEDULE -->
-    <section id="matches" class="alt">
-      <div class="wrap">
-        <h2>Match Schedule</h2>
+    <!-- MATCH SCHEDULE (cards) -->
+<section id="matches" class="alt">
+  <div class="wrap">
+    <h2>Match Schedule</h2>
 
-        <!-- Team Filter -->
-        <div class="filter">
-          <label for="team-filter">Filter by team:</label>
-          <select id="team-filter" name="team-filter">
-            <option value="all">All Teams</option>
-            <option value="MI">Mumbai Indians</option>
-            <option value="CSK">Chennai Super Kings</option>
-            <option value="RCB">Royal Challengers Bengaluru</option>
-            <option value="KKR">Kolkata Knight Riders</option>
-            <option value="DC">Delhi Capitals</option>
-            <option value="SRH">Sunrisers Hyderabad</option>
-            <option value="RR">Rajasthan Royals</option>
-            <option value="PBKS">Punjab Kings</option>
-            <option value="LSG">Lucknow Super Giants</option>
-            <option value="GT">Gujarat Titans</option>
-          </select>
+    <!-- Team filter + view toggle -->
+    <div class="filter">
+      <label for="team-filter">Filter by team:</label>
+      <select id="team-filter" name="team-filter">
+        <option value="all">All Teams</option>
+        <option value="MI">Mumbai Indians</option>
+        <option value="CSK">Chennai Super Kings</option>
+        <option value="RCB">Royal Challengers Bengaluru</option>
+        <option value="KKR">Kolkata Knight Riders</option>
+        <option value="DC">Delhi Capitals</option>
+        <option value="SRH">Sunrisers Hyderabad</option>
+        <option value="RR">Rajasthan Royals</option>
+        <option value="PBKS">Punjab Kings</option>
+        <option value="LSG">Lucknow Super Giants</option>
+        <option value="GT">Gujarat Titans</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Change match layout">
+        <button type="button" id="grid-view-btn" class="view-btn active" aria-pressed="true">Grid view</button>
+        <button type="button" id="list-view-btn" class="view-btn" aria-pressed="false">List view</button>
+      </div>
+    </div>
+
+    <div class="match-grid" id="match-grid">
+
+      <article class="match-card" data-match="1" data-teams="MI CSK">
+        <div class="match-info">
+          <p class="match-no">Match 1</p>
+          <h3>Mumbai Indians vs Chennai Super Kings</h3>
+          <p class="match-meta"><time datetime="2026-03-28T19:30">28 Mar 2026, 7:30 PM</time></p>
+          <p class="match-meta">Wankhede Stadium, Mumbai</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,500</strong></li>
+          <li><span>Premium</span><strong>₹3,500</strong></li>
+          <li><span>VIP</span><strong>₹7,500</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+      <article class="match-card" data-match="2" data-teams="RCB KKR">
+        <div class="match-info">
+          <p class="match-no">Match 2</p>
+          <h3>Royal Challengers Bengaluru vs Kolkata Knight Riders</h3>
+          <p class="match-meta"><time datetime="2026-03-29T19:30">29 Mar 2026, 7:30 PM</time></p>
+          <p class="match-meta">M. Chinnaswamy Stadium, Bengaluru</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,800</strong></li>
+          <li><span>Premium</span><strong>₹4,000</strong></li>
+          <li><span>VIP</span><strong>₹8,000</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+      <article class="match-card" data-match="3" data-teams="DC SRH">
+        <div class="match-info">
+          <p class="match-no">Match 3</p>
+          <h3>Delhi Capitals vs Sunrisers Hyderabad</h3>
+          <p class="match-meta"><time datetime="2026-03-30T15:30">30 Mar 2026, 3:30 PM</time></p>
+          <p class="match-meta">Arun Jaitley Stadium, Delhi</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,200</strong></li>
+          <li><span>Premium</span><strong>₹3,000</strong></li>
+          <li><span>VIP</span><strong>₹6,500</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+      <article class="match-card" data-match="4" data-teams="RR PBKS">
+        <div class="match-info">
+          <p class="match-no">Match 4</p>
+          <h3>Rajasthan Royals vs Punjab Kings</h3>
+          <p class="match-meta"><time datetime="2026-03-30T19:30">30 Mar 2026, 7:30 PM</time></p>
+          <p class="match-meta">Sawai Mansingh Stadium, Jaipur</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,100</strong></li>
+          <li><span>Premium</span><strong>₹2,800</strong></li>
+          <li><span>VIP</span><strong>₹6,000</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+      <article class="match-card" data-match="5" data-teams="GT LSG">
+        <div class="match-info">
+          <p class="match-no">Match 5</p>
+          <h3>Gujarat Titans vs Lucknow Super Giants</h3>
+          <p class="match-meta"><time datetime="2026-03-31T19:30">31 Mar 2026, 7:30 PM</time></p>
+          <p class="match-meta">Narendra Modi Stadium, Ahmedabad</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,300</strong></li>
+          <li><span>Premium</span><strong>₹3,200</strong></li>
+          <li><span>VIP</span><strong>₹7,000</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+      <article class="match-card" data-match="6" data-teams="CSK RCB">
+        <div class="match-info">
+          <p class="match-no">Match 6</p>
+          <h3>Chennai Super Kings vs Royal Challengers Bengaluru</h3>
+          <p class="match-meta"><time datetime="2026-04-02T19:30">2 Apr 2026, 7:30 PM</time></p>
+          <p class="match-meta">M. A. Chidambaram Stadium, Chennai</p>
+        </div>
+        <ul class="price-list">
+          <li><span>General</span><strong>₹1,600</strong></li>
+          <li><span>Premium</span><strong>₹3,800</strong></li>
+          <li><span>VIP</span><strong>₹8,500</strong></li>
+        </ul>
+        <a class="btn btn-small" href="#book-ticket">Book</a>
+      </article>
+
+    </div>
+
+    <p class="empty-state" id="no-matches" hidden>No matches found for this team.</p>
+  </div>
+</section>
         </div>
 
         <div class="table-scroll">
