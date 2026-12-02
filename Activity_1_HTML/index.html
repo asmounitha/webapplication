@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book IPL 2026 match tickets online - view the schedule, pick your stand and get your seats.">
+  <title>IPL 2026 Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0f1b3d;
+      --night-soft: #1b2b5c;
+      --flood: #ffc93c;
+      --pitch: #1f7a4d;
+      --paper: #f7f5ef;
+      --ink: #14172b;
+      --line: #d9d6cb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: "Barlow", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Barlow Condensed", Impact, sans-serif; line-height: 1.1; margin: 0 0 .6rem; }
+    h2 { font-size: 2.2rem; color: var(--night); }
+    section { padding: 3.5rem 1.25rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--flood); outline-offset: 2px;
+    }
+
+    /* Navigation */
+    header { background: var(--night); position: sticky; top: 0; z-index: 10; }
+    nav { max-width: 1100px; margin: 0 auto; padding: .8rem 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+    .logo { font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--flood); text-decoration: none; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
+    nav ul a { color: #fff; text-decoration: none; font-weight: 500; }
+    nav ul a:hover { color: var(--flood); }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: .65rem 1.4rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid var(--flood); cursor: pointer; font-family: inherit; font-size: 1rem; }
+    .btn-primary { background: var(--flood); color: var(--night); }
+    .btn-outline { background: transparent; color: #fff; }
+    .btn-small { padding: .3rem .9rem; background: var(--pitch); border-color: var(--pitch); color: #fff; }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* Hero */
+    .hero { background: linear-gradient(160deg, var(--night) 55%, var(--night-soft)); color: #fff; padding: 6rem 1.25rem; text-align: left; }
+    .hero h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); max-width: 14ch; }
+    .hero p { max-width: 52ch; color: #d8def2; margin-bottom: 1.6rem; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+    .about-grid ul { padding-left: 1.2rem; margin: 0; }
+
+    /* Table */
+    .filter { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+    select, input { font: inherit; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; width: 100%; }
+    .filter select { width: auto; min-width: 200px; }
+    .table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    caption { text-align: left; padding: .8rem 1rem; font-weight: 600; }
+    th, td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--night); color: #fff; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #faf9f4; }
+
+    /* Booking */
+    .booking-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+    form, .summary-card, .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    .summary-card { border-top: 6px solid var(--flood); }
+    .summary-card dl { margin: 0; }
+    .summary-card dt { font-weight: 600; margin-top: .6rem; color: var(--night-soft); }
+    .summary-card dd { margin: 0; }
+    .total { font-family: "Barlow Condensed", sans-serif; font-size: 1.9rem; color: var(--pitch); }
+
+    /* Guidelines */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card h3 { color: var(--night); font-size: 1.5rem; }
+
+    footer { background: var(--night); color: #c9d0ea; text-align: center; padding: 1.5rem 1.25rem; }
+
+    @media (max-width: 800px) {
+      .booking-grid { grid-template-columns: 1fr; }
+      section { padding: 2.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#home">IPL 2026 Tickets</a>
+      <ul>
+        <li><a href="#matches">Matches</a></li>
+        <li><a href="#book-ticket">Book Ticket</a></li>
+        <li><a href="#my-bookings">My Bookings</a></li>
+        <li><a href="#guidelines">Guidelines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BANNER / HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="wrap">
+        <h1>Experience The Stadium Energy Live!</h1>
+        <p>Pick your match, choose your stand and lock in your seats for the loudest nights of the cricket season.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#matches">View Schedule</a>
+          <a class="btn btn-outline" href="#book-ticket">Book Ticket</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT IPL 2026 -->
+    <section id="about">
+      <div class="wrap">
+        <h2>About IPL 2026</h2>
+        <p>The Indian Premier League brings together the country's biggest franchises for weeks of fast, high-scoring T20 cricket in packed stadiums.</p>
+        <div class="about-grid">
+          <article>
+            <h3>Popular Teams</h3>
+            <ul>
+              <li>Mumbai Indians (MI)</li>
+              <li>Chennai Super Kings (CSK)</li>
+              <li>Royal Challengers Bengaluru (RCB)</li>
+              <li>Kolkata Knight Riders (KKR)</li>
+              <li>Delhi Capitals (DC)</li>
+              <li>Sunrisers Hyderabad (SRH)</li>
+              <li>Rajasthan Royals (RR)</li>
+              <li>Punjab Kings (PBKS)</li>
+              <li>Lucknow Super Giants (LSG)</li>
+              <li>Gujarat Titans (GT)</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Major Match Venues</h3>
+            <ul>
+              <li>Wankhede Stadium, Mumbai</li>
+              <li>M. A. Chidambaram Stadium, Chennai</li>
+              <li>M. Chinnaswamy Stadium, Bengaluru</li>
+              <li>Eden Gardens, Kolkata</li>
+              <li>Arun Jaitley Stadium, Delhi</li>
+              <li>Narendra Modi Stadium, Ahmedabad</li>
+              <li>Rajiv Gandhi Stadium, Hyderabad</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH SCHEDULE -->
+    <section id="matches" style="background:#efece2;">
+      <div class="wrap">
+        <h2>Match Schedule</h2>
+
+        <!-- Team Filter -->
+        <div class="filter">
+          <label for="team-filter">Filter by team:</label>
+          <select id="team-filter" name="team-filter">
+            <option value="all">All Teams</option>
+            <option value="MI">Mumbai Indians</option>
+            <option value="CSK">Chennai Super Kings</option>
+            <option value="RCB">Royal Challengers Bengaluru</option>
+            <option value="KKR">Kolkata Knight Riders</option>
+            <option value="DC">Delhi Capitals</option>
+            <option value="SRH">Sunrisers Hyderabad</option>
+            <option value="RR">Rajasthan Royals</option>
+            <option value="PBKS">Punjab Kings</option>
+            <option value="LSG">Lucknow Super Giants</option>
+            <option value="GT">Gujarat Titans</option>
+          </select>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <caption>Sample fixtures and ticket prices (in ₹)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Match No.</th>
+                <th scope="col">Teams</th>
+                <th scope="col">Date &amp; Time</th>
+                <th scope="col">Venue</th>
+                <th scope="col">General</th>
+                <th scope="col">Premium</th>
+                <th scope="col">VIP</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-teams="MI CSK">
+                <td>1</td>
+                <td>Mumbai Indians vs Chennai Super Kings</td>
+                <td><time datetime="2026-03-28T19:30">28 Mar 2026, 7:30 PM</time></td>
+                <td>Wankhede Stadium, Mumbai</td>
+                <td>₹1,500</td><td>₹3,500</td><td>₹7,500</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+              <tr data-teams="RCB KKR">
+                <td>2</td>
+                <td>Royal Challengers Bengaluru vs Kolkata Knight Riders</td>
+                <td><time datetime="2026-03-29T19:30">29 Mar 2026, 7:30 PM</time></td>
+                <td>M. Chinnaswamy Stadium, Bengaluru</td>
+                <td>₹1,800</td><td>₹4,000</td><td>₹8,000</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+              <tr data-teams="DC SRH">
+                <td>3</td>
+                <td>Delhi Capitals vs Sunrisers Hyderabad</td>
+                <td><time datetime="2026-03-30T15:30">30 Mar 2026, 3:30 PM</time></td>
+                <td>Arun Jaitley Stadium, Delhi</td>
+                <td>₹1,200</td><td>₹3,000</td><td>₹6,500</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+              <tr data-teams="RR PBKS">
+                <td>4</td>
+                <td>Rajasthan Royals vs Punjab Kings</td>
+                <td><time datetime="2026-03-30T19:30">30 Mar 2026, 7:30 PM</time></td>
+                <td>Sawai Mansingh Stadium, Jaipur</td>
+                <td>₹1,100</td><td>₹2,800</td><td>₹6,000</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+              <tr data-teams="GT LSG">
+                <td>5</td>
+                <td>Gujarat Titans vs Lucknow Super Giants</td>
+                <td><time datetime="2026-03-31T19:30">31 Mar 2026, 7:30 PM</time></td>
+                <td>Narendra Modi Stadium, Ahmedabad</td>
+                <td>₹1,300</td><td>₹3,200</td><td>₹7,000</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+              <tr data-teams="CSK RCB">
+                <td>6</td>
+                <td>Chennai Super Kings vs Royal Challengers Bengaluru</td>
+                <td><time datetime="2026-04-02T19:30">2 Apr 2026, 7:30 PM</time></td>
+                <td>M. A. Chidambaram Stadium, Chennai</td>
+                <td>₹1,600</td><td>₹3,800</td><td>₹8,500</td>
+                <td><a class="btn btn-small" href="#book-ticket">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKET BOOKING FORM + SUMMARY -->
+    <section id="book-ticket">
+      <div class="wrap">
+        <h2>Book Your Ticket</h2>
+        <div class="booking-grid">
+
+          <form action="#" method="post">
+            <div class="field">
+              <label for="match">Match</label>
+              <select id="match" name="match" required>
+                <option value="">Select a match</option>
+                <option value="1">1 - MI vs CSK (Wankhede, Mumbai)</option>
+                <option value="2">2 - RCB vs KKR (Chinnaswamy, Bengaluru)</option>
+                <option value="3">3 - DC vs SRH (Arun Jaitley, Delhi)</option>
+                <option value="4">4 - RR vs PBKS (Sawai Mansingh, Jaipur)</option>
+                <option value="5">5 - GT vs LSG (Narendra Modi, Ahmedabad)</option>
+                <option value="6">6 - CSK vs RCB (Chepauk, Chennai)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="stand">Stand Category</label>
+              <select id="stand" name="stand" required>
+                <option value="">Select a stand</option>
+                <option value="general">General</option>
+                <option value="premium">Premium</option>
+                <option value="vip">VIP</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="quantity">Number of Tickets</label>
+              <input type="number" id="quantity" name="quantity" min="1" max="6" value="1" required>
+            </div>
+
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+          </form>
+
+          <!-- Booking Summary Card -->
+          <aside class="summary-card" aria-label="Booking summary">
+            <h3>Booking Summary</h3>
+            <dl>
+              <dt>Match</dt>
+              <dd id="summary-match">Not selected</dd>
+              <dt>Date &amp; Venue</dt>
+              <dd id="summary-venue">-</dd>
+              <dt>Stand</dt>
+              <dd id="summary-stand">Not selected</dd>
+              <dt>Ticket Price</dt>
+              <dd id="summary-price">₹0</dd>
+              <dt>Quantity</dt>
+              <dd id="summary-quantity">1</dd>
+              <dt>Total Amount</dt>
+              <dd class="total" id="summary-total">₹0</dd>
+            </dl>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MY TICKET BOOKINGS -->
+    <section id="my-bookings" style="background:#efece2;">
+      <div class="wrap">
+        <h2>My Ticket Bookings</h2>
+        <div class="table-scroll">
+          <table>
+            <caption>Your confirmed bookings will appear here.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Booking ID</th>
+                <th scope="col">Match</th>
+                <th scope="col">Stand</th>
+                <th scope="col">Tickets</th>
+                <th scope="col">Total Amount</th>
+                <th scope="col">Name</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body">
+              <!-- Booking records will be added here later -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDELINES -->
+    <section id="guidelines">
+      <div class="wrap">
+        <h2>Guidelines</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Ticket Verification</h3>
+            <p>Carry your e-ticket QR code on your phone or as a printout. It is scanned at the gate, and each code works for one entry only.</p>
+          </article>
+          <article class="card">
+            <h3>ID Proof Requirement</h3>
+            <p>Bring a valid government photo ID, such as Aadhaar, passport or driving licence. The name must match the name on the booking.</p>
+          </article>
+          <article class="card">
+            <h3>Prohibited Items</h3>
+            <p>Outside food and drinks, sharp objects, lighters, helmets, large bags, flags with poles and any weapons are not allowed inside the stadium.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 IPL Ticket Booking. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
