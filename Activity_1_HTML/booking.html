@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your IPL 2026 match tickets - fill in your details, pick a match and stand.">
+  <title>Book Tickets | IPL 2026 Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR (links back to index.html) -->
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="index.html">IPL 2026 Tickets</a>
+      <ul>
+        <li><a href="index.html#matches">Matches</a></li>
+        <li><a href="booking.html">Book Ticket</a></li>
+        <li><a href="index.html#my-bookings">My Bookings</a></li>
+        <li><a href="index.html#guidelines">Guidelines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="wrap">
+        <h1>Book Your Tickets</h1>
+        <p>Fill in the details below. Fields marked with * are required.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap form-page">
+
+        <form action="index.html#my-bookings" method="get">
+
+          <!-- PERSONAL DETAILS -->
+          <fieldset>
+            <legend>Personal Details</legend>
+
+            <div class="field">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name"
+                     placeholder="e.g. Mounitha Reddy"
+                     required minlength="3" maxlength="50"
+                     pattern="[A-Za-z ]+"
+                     title="Enter 3 to 50 letters. Only letters and spaces are allowed."
+                     autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email"
+                     placeholder="you@example.com"
+                     required maxlength="80"
+                     title="Enter a valid email address, for example name@example.com"
+                     autocomplete="email">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone"
+                     placeholder="10-digit mobile number"
+                     required minlength="10" maxlength="10"
+                     pattern="[6-9][0-9]{9}"
+                     title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9."
+                     autocomplete="tel">
+            </div>
+          </fieldset>
+
+          <!-- MATCH DETAILS -->
+          <fieldset>
+            <legend>Match Details</legend>
+
+            <div class="field">
+              <label for="match">Select Match *</label>
+              <select id="match" name="match" required>
+                <option value="">-- Choose a match --</option>
+                <option value="1">1 - MI vs CSK (Wankhede, Mumbai)</option>
+                <option value="2">2 - RCB vs KKR (Chinnaswamy, Bengaluru)</option>
+                <option value="3">3 - DC vs SRH (Arun Jaitley, Delhi)</option>
+                <option value="4">4 - RR vs PBKS (Sawai Mansingh, Jaipur)</option>
+                <option value="5">5 - GT vs LSG (Narendra Modi, Ahmedabad)</option>
+                <option value="6">6 - CSK vs RCB (Chepauk, Chennai)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="stand">Stand Category *</label>
+              <select id="stand" name="stand" required>
+                <option value="">-- Choose a stand --</option>
+                <option value="general">General</option>
+                <option value="premium">Premium</option>
+                <option value="vip">VIP</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="quantity">Number of Tickets (1 to 6) *</label>
+              <input type="number" id="quantity" name="quantity"
+                     required min="1" max="6" step="1" value="1"
+                     title="You can book between 1 and 6 tickets.">
+            </div>
+          </fieldset>
+
+          <!-- BOOKING PREFERENCES (radio buttons) -->
+          <fieldset>
+            <legend>Booking Preferences</legend>
+
+            <p class="group-label" id="delivery-label">Ticket Delivery *</p>
+            <div class="choice-group" role="radiogroup" aria-labelledby="delivery-label">
+              <label class="choice">
+                <input type="radio" name="delivery" value="e-ticket" required checked>
+                E-ticket (email)
+              </label>
+              <label class="choice">
+                <input type="radio" name="delivery" value="sms">
+                E-ticket (SMS)
+              </label>
+              <label class="choice">
+                <input type="radio" name="delivery" value="counter">
+                Collect at stadium counter
+              </label>
+            </div>
+
+            <p class="group-label">Extras (optional)</p>
+            <div class="choice-group">
+              <label class="choice">
+                <input type="checkbox" name="extras" value="parking">
+                Parking pass
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="extras" value="meal">
+                Meal combo
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="extras" value="updates">
+                Send me match-day updates
+              </label>
+            </div>
+
+            <div class="choice-group">
+              <label class="choice">
+                <input type="checkbox" name="terms" value="agreed" required>
+                I have read the guidelines and agree to the terms. *
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- BUTTONS -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Booking</button>
+            <button type="reset" class="btn btn-secondary">Reset Form</button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 IPL Ticket Booking. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
