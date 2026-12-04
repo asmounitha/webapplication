@@ -1,14 +1,52 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { supabase } from "./supabase";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import MatchList from "./components/MatchList";
+import BookingForm from "./components/BookingForm";
 
 function App() {
-  // state: the match the user clicked "Book" on
-  const [selectedMatch, setSelectedMatch] = useState(null);
+  const [matches, setMatches] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedMatchId, setSelectedMatchId] = useState("");
+
+  // Fetch all matches from the database
+  const loadMatches = useCallback(async () => {
+    const { data, error } = await supabase
+      .from("matches")
+      .select("*")
+      .order("id");
+
+    if (error) {
+      setError(error.message);
+    } else {
+      setMatches(data);
+      setError("");
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadMatches();
+
+    // Realtime: reload whenever the matches table changes
+    const channel = supabase
+      .channel("matches-changes")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "matches" },
+        () => loadMatches()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [loadMatches]);
 
   function handleBook(match) {
-    setSelectedMatch(match);
+    setSelectedMatchId(String(match.id));
     document
       .getElementById("book-ticket")
       .scrollIntoView({ behavior: "smooth", block: "start" });
@@ -24,22 +62,19 @@ function App() {
           subtitle="Pick your match, choose your stand and lock in your seats for the loudest nights of the cricket season."
         />
 
-        <MatchList onBook={handleBook} />
+        <MatchList
+          matches={matches}
+          loading={loading}
+          error={error}
+          onBook={handleBook}
+        />
 
-        <section id="book-ticket">
-          <div className="wrap">
-            <h2>Book Your Ticket</h2>
-            {selectedMatch ? (
-              <div className="card">
-                <h3>{selectedMatch.title}</h3>
-                <p>{selectedMatch.date}</p>
-                <p>{selectedMatch.venue}</p>
-              </div>
-            ) : (
-              <p>Select a match above to start booking.</p>
-            )}
-          </div>
-        </section>
+        <BookingForm
+          matches={matches}
+          selectedMatchId={selectedMatchId}
+          onSelectMatch={setSelectedMatchId}
+          onBooked={loadMatches}
+        />
       </main>
 
       <footer>

@@ -1,9 +1,8 @@
 import { useState } from "react";
 import MatchCard from "./MatchCard";
-import { matches, teamOptions } from "../data/matches";
+import { teamOptions } from "../data/matches";
 
-function MatchList({ onBook }) {
-  // state: which team is selected in the filter?
+function MatchList({ matches, loading, error, onBook }) {
   const [team, setTeam] = useState("all");
 
   const visibleMatches =
@@ -29,13 +28,16 @@ function MatchList({ onBook }) {
           </select>
         </div>
 
+        {loading && <p className="empty-state">Loading matches...</p>}
+        {error && <p className="empty-state">Couldn't load matches: {error}</p>}
+
         <div className="match-grid">
           {visibleMatches.map((match) => (
             <MatchCard key={match.id} match={match} onBook={onBook} />
           ))}
         </div>
 
-        {visibleMatches.length === 0 && (
+        {!loading && !error && visibleMatches.length === 0 && (
           <p className="empty-state">No matches found for this team.</p>
         )}
       </div>
